@@ -1,0 +1,222 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="UserMaster.master.cs" Inherits="Pharmacy.UserMaster" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Pharmacy Management System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            height: 75px;
+            background: linear-gradient(90deg, #0f766e, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* ✅ LOGO FIX */
+        .logo img {
+            width: 55px;
+            height: 55px;
+        }
+
+        /* ✅ SIMPLE BOLD WELCOME */
+        .welcome {
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* ================= SIDEBAR ================= */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            top: 75px;
+            left: 0;
+            padding-top: 20px;
+            background: linear-gradient(to bottom, #2196F3, #0d47a1);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 22px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* LOGOUT BUTTON */
+        .logout {
+            display: block;
+            margin: 12px 20px;
+            padding: 7px 10px;
+            text-align: center;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff5f6d, #d72638);
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(215,38,56,0.4);
+        }
+
+        /* ================= MAIN ================= */
+        .main {
+            margin-left: 240px;
+            margin-top: 75px;
+            padding: 25px;
+        }
+
+        /* ================= CARDS ================= */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .sales {
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+        }
+
+        .medicine {
+            background: linear-gradient(45deg, #22c55e, #15803d);
+        }
+
+        .lowstock {
+            background: linear-gradient(45deg, #f59e0b, #d97706);
+        }
+
+        .card h3 {
+            font-size: 20px;
+        }
+
+        .card p {
+            font-size: 15px;
+        }
+
+        /* ================= CONTENT ================= */
+        .content-box {
+            margin-top: 25px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+    </style>
+
+    <script>
+        function goToPage(page) {
+            window.location.href = page;
+        }
+    </script>
+
+</head>
+
+<body>
+<form runat="server">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <!-- 🔥 GUARANTEED WORKING IMAGE -->
+            <asp:Image ID="imgLogo" runat="server" ImageUrl="~/images/logo.jpg" Width="62" Height="55" />
+            Pharmacy Management
+        </div>
+
+        <div class="welcome">
+            👤 Welcome, User
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="UserDashboard.aspx">🏠 Dashboard</a>
+        <a href="Billing.aspx">💰 Billing</a>
+        <a href="Medicine.aspx">💊 Medicines</a>
+         <a href="Sales.aspx">💰 Total Sales</a>
+        <a href="Stock.aspx">📦 Stock</a>
+
+        <a href="UserLogin.aspx" class="logout">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="cards">
+
+            <div class="card sales" onclick="goToPage('Sales.aspx')">
+                <h3>💰 Total Sales</h3>
+                <p>View all sales records</p>
+            </div>
+
+            <div class="card medicine" onclick="goToPage('Medicine.aspx')">
+                <h3>💊 Medicines</h3>
+                <p>Manage medicines</p>
+            </div>
+
+            <div class="card lowstock" onclick="goToPage('Stock.aspx')">
+                <br /><h3>⚠ Low Stock</h3>
+                <p>Check low stock items</p>
+            </div>
+
+        </div>
+
+        <div class="content-box">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+        </div>
+
+    </div>
+
+</form>
+</body>
+</html>
